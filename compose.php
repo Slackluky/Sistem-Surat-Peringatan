@@ -30,16 +30,13 @@ $spid =$ksp + 1;
 
 $stmt = $db->prepare("
 	INSERT INTO `karyawan_surat_mapped`(`id_ksm`, `id_karyawan`, `body`, `surat_peringatan_type_id`) 
-   VALUES (?, ?, ?, ?);
+   VALUES (?, ?, ?, ?)
 ");
 $stmt->bind_param("sssi", $id_ksm, $id_karyawan, $body, $spid);
-$stmt->execute();
+$exe = $stmt->execute();
 
 
 foreach ($sp_point as  $row){
-	$db->query("
-	INSERT INTO `surat_peringatan`( `point_sp_id`,`id_ksm`, `id_author`) 
-   VALUES 
    (
    '".$row."',
    '".$id_ksm."',
@@ -96,6 +93,9 @@ foreach ($sp_point as  $row){
 // else{
 // 	echo "<script type='text/javascript'>
 // 	alert('Error, Forbidden');
+//  </script>";
+header("Location: detail.php?id_ksm=$id_ksm");
+}
 //  </script>";
 header("Location: detail.php?id_ksm=$id_ksm");
 }
