@@ -31,11 +31,11 @@ NATURAL JOIN divisi `d`
 NATURAL JOIN jabatan `j`
 NATURAL JOIN karyawan `k`
 NATURAL JOIN surat_peringatan_type `spt`
-WHERE ksm.id_ksm ='".$_GET['id_ksm']."'
+WHERE ksm.id_ksm ='".htmlspecialchars($_GET['id_ksm'], ENT_QUOTES, 'UTF-8')."'
 ");
 foreach($sql as $row){
 $fullname = $row["full_name"];
-$id_ksm = $row["id_ksm"];
+
 $date = $row["date"];
 $nama_jabatan = $row["nama_jabatan"];
 $nama_divisi = $row["nama_divisi"];
