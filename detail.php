@@ -18,7 +18,7 @@ if(!isset($_SESSION)){
  <body class="bg-dark">
  <?php
 
-$sql = $db->query("
+$stmt = $db->prepare("
 SELECT 
 ksm.`id_ksm`,
 ksm.`date`,
@@ -31,12 +31,15 @@ NATURAL JOIN divisi `d`
 NATURAL JOIN jabatan `j`
 NATURAL JOIN karyawan `k`
 NATURAL JOIN surat_peringatan_type `spt`
-WHERE ksm.id_ksm ='".htmlspecialchars($_GET['id_ksm'], ENT_QUOTES, 'UTF-8')."'
+WHERE ksm.id_ksm = ?
 ");
+$stmt->bind_param("i", $_GET['id_ksm']);
+$stmt->execute();
+$sql = $stmt->get_result();
 foreach($sql as $row){
 $fullname = $row["full_name"];
+$id_ksm = $row["id_ksm"];
 
-$date = $row["date"];
 $nama_jabatan = $row["nama_jabatan"];
 $nama_divisi = $row["nama_divisi"];
 $spt = $row["surat_peringatan_type_name"];
