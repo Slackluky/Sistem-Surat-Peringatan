@@ -28,15 +28,12 @@ $id_ksm = 'SP/' . $date .'/'. $id_karyawan .'/'. $maxplus;
 $spid =$ksp + 1;
 
 
-$exe = $db->query("
+$stmt = $db->prepare("
 	INSERT INTO `karyawan_surat_mapped`(`id_ksm`, `id_karyawan`, `body`, `surat_peringatan_type_id`) 
-   VALUES 
-   (
-    '".$id_ksm."',
-   '".$id_karyawan."',
-   '".$body."',
-   '".$spid."' );
-	");
+   VALUES (?, ?, ?, ?);
+");
+$stmt->bind_param("sssi", $id_ksm, $id_karyawan, $body, $spid);
+$stmt->execute();
 
 
 foreach ($sp_point as  $row){
@@ -103,3 +100,4 @@ foreach ($sp_point as  $row){
 header("Location: detail.php?id_ksm=$id_ksm");
 }
  ?>
+
